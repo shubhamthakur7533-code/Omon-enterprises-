@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omon Enterprises - Battery | Inverter | Solar | Moradabad</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary: #1a5f2a; --secondary: #f4a020; --dark: #1a1a2e; --light: #f8f9fa; }
+        body { font-family: 'Segoe UI', sans-serif; line-height: 1.6; color: #333; overflow-x: hidden; }
+
+        nav { background: rgba(26,26,46,0.95); padding: 0; position: fixed; width: 100%; top: 0; z-index: 1000; backdrop-filter: blur(10px); }
+        nav .container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 2rem; height: 70px; }
+        .logo { display: flex; align-items: center; gap: 10px; color: #fff; font-size: 1.5rem; font-weight: bold; text-decoration: none; }
+        .logo i { color: var(--secondary); font-size: 1.8rem; }
+        .logo span { color: var(--secondary); }
+        .nav-links { display: flex; list-style: none; gap: 2rem; }
+        .nav-links a { color: #fff; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--secondary); }
+        .mobile-menu { display: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+
+        .hero { background: linear-gradient(135deg, rgba(26,95,42,0.9) 0%, rgba(26,26,46,0.95) 100%); color: #fff; padding: 150px 2rem 100px; text-align: center; }
+        .location-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.15); color: #fff; padding: 8px 20px; border-radius: 50px; font-size: 0.9rem; margin-bottom: 1rem; }
+        .location-tag i { color: var(--secondary); }
+        .hero-badge { display: inline-block; background: var(--secondary); color: var(--dark); padding: 8px 20px; border-radius: 50px; font-weight: bold; font-size: 0.9rem; margin-bottom: 1.5rem; }
+        .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+        .hero h1 span { color: var(--secondary); }
+        .hero p { font-size: 1.2rem; margin-bottom: 2rem; color: #ddd; max-width: 700px; margin-left: auto; margin-right: auto; }
+        .hero-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 35px; border-radius: 50px; text-decoration: none; font-weight: 600; transition: all 0.3s; border: none; cursor: pointer; font-size: 1rem; }
+        .btn-primary { background: var(--secondary); color: var(--dark); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(244,160,32,0.4); }
+        .btn-outline { background: transparent; color: #fff; border: 2px solid #fff; }
+        .btn-outline:hover { background: #fff; color: var(--dark); }
+
+        .stats-bar { background: var(--dark); padding: 40px 2rem; }
+        .stats-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center; }
+        .stat-item { color: #fff; }
+        .stat-item i { font-size: 2.5rem; color: var(--secondary); margin-bottom: 10px; }
+        .stat-number { font-size: 2.5rem; font-weight: bold; color: var(--secondary); }
+        .stat-label { color: #aaa; font-size: 0.95rem; }
+
+        section { padding: 80px 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 { font-size: 2.5rem; color: var(--dark); margin-bottom: 1rem; }
+        .section-header p { color: #666; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+        .section-header .line { width: 80px; height: 4px; background: var(--secondary); margin: 1rem auto; border-radius: 2px; }
+
+        .services { background: var(--light); }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .service-card { background: #fff; padding: 2.5rem; border-radius: 15px; box-shadow: 0 5px 25px rgba(0,0,0,0.08); text-align: center; transition: all 0.4s; }
+        .service-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+        .service-icon { width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary), #2d8a3e); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 2rem; color: #fff; }
+        .service-card h3 { color: var(--dark); margin-bottom: 1rem; font-size: 1.3rem; }
+        .service-card p { color: #666; line-height: 1.8; }
+        .service-tag { display: inline-block; background: #e8f5e9; color: var(--primary); padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; margin-top: 1rem; font-weight: 600; }
+
+        .about { background: #fff; }
+        .about-content { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .about-image-main { background: linear-gradient(135deg, var(--primary), var(--dark)); border-radius: 20px; padding: 3rem; color: #fff; text-align: center; position: relative; }
+        .about-image-main i { font-size: 5rem; margin-bottom: 1rem; color: var(--secondary); }
+        .experience-badge { position: absolute; bottom: -20px; right: -20px; background: var(--secondary); color: var(--dark); padding: 20px; border-radius: 15px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .experience-badge .years { font-size: 2.5rem; font-weight: bold; line-height: 1; }
+        .experience-badge .text { font-size: 0.9rem; font-weight: 600; }
+        .about-text h2 { font-size: 2.5rem; color: var(--dark); margin-bottom: 1.5rem; }
+        .about-text h2 span { color: var(--primary); }
+        .about-text p { color: #666; margin-bottom: 1.5rem; line-height: 1.8; }
+        .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+        .about-feature { display: flex; align-items: center; gap: 10px; }
+        .about-feature i { color: var(--primary); font-size: 1.2rem; }
+
+        .scheme-highlight { background: linear-gradient(135deg, var(--primary) 0%, #0d3b13 100%); color: #fff; padding: 60px 2rem; }
+        .scheme-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .scheme-text h2 { font-size: 2.2rem; margin-bottom: 1rem; }
+        .scheme-text h2 span { color: var(--secondary); }
+        .scheme-text p { font-size: 1.1rem; margin-bottom: 1.5rem; opacity: 0.9; }
+        .scheme-benefits { list-style: none; }
+        .scheme-benefits li { padding: 8px 0; display: flex; align-items: center; gap: 10px; }
+        .scheme-benefits li i { color: var(--secondary); }
+        .scheme-image { text-align: center; }
+        .scheme-image i { font-size: 8rem; color: var(--secondary); opacity: 0.3; }
+
+        .products { background: var(--light); }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .product-card { background: #fff; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.08); transition: all 0.4s; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+        .product-img { height: 200px; background: linear-gradient(135deg, #e8f5e9, #c8e6c9); display: flex; align-items: center; justify-content: center; font-size: 4rem; color: var(--primary); }
+        .product-info { padding: 1.5rem; }
+        .product-info h3 { color: var(--dark); margin-bottom: 0.5rem; }
+        .product-info p { color: #666; font-size: 0.95rem; margin-bottom: 1rem; }
+        .product-tag { display: inline-block; background: var(--primary); color: #fff; padding: 5px 15px; border-radius: 20px; font-size: 0.8rem; }
+
+        .location-section { background: #fff; padding: 60px 2rem; }
+        .location-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+        .location-map { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); border-radius: 20px; padding: 3rem; text-align: center; min-height: 350px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .location-map i { font-size: 5rem; color: var(--primary); margin-bottom: 1rem; }
+        .location-map h3 { color: var(--dark); font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .location-map p { color: #666; }
+        .location-details h2 { font-size: 2.5rem; color: var(--dark); margin-bottom: 1.5rem; }
+        .location-details h2 span { color: var(--primary); }
+        .location-info-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; padding: 1.2rem; background: var(--light); border-radius: 12px; transition: all 0.3s; }
+        .location-info-item:hover { background: #e8f5e9; transform: translateX(5px); }
+        .location-info-item i { color: var(--primary); font-size: 1.3rem; margin-top: 3px; }
+        .location-info-item div h4 { color: var(--dark); margin-bottom: 3px; }
+        .location-info-item div p { color: #666; }
+        .directions-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 1rem; padding: 12px 25px; background: var(--primary); color: #fff; text-decoration: none; border-radius: 50px; font-weight: 600; transition: all 0.3s; }
+        .directions-btn:hover { background: #144a20; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(26,95,42,0.3); }
+
+        .testimonials { background: #fff; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .testimonial-card { background: var(--light); padding: 2rem; border-radius: 15px; position: relative; }
+        .testimonial-card::before { content: '"'; position: absolute; top: 10px; left: 20px; font-size: 4rem; color: var(--secondary); opacity: 0.3; font-family: Georgia, serif; }
+        .testimonial-text { color: #555; font-style: italic; margin-bottom: 1.5rem; line-height: 1.8; }
+        .testimonial-author { display: flex; align-items: center; gap: 1rem; }
+        .author-avatar { width: 50px; height: 50px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; }
+        .author-info h4 { color: var(--dark); margin-bottom: 2px; }
+        .author-info p { color: #888; font-size: 0.9rem; }
+        .stars { color: var(--secondary); margin-top: 5px; }
+
+        .contact { background: var(--dark); color: #fff; padding: 80px 2rem; }
+        .contact .section-header h2 { color: #fff; }
+        .contact .section-header p { color: #aaa; }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+        .contact-info h3 { font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--secondary); }
+        .contact-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+        .contact-item i { color: var(--secondary); font-size: 1.2rem; margin-top: 3px; }
+        .contact-item div h4 { margin-bottom: 3px; }
+        .contact-item div p { color: #aaa; }
+        .contact-form { background: rgba(255,255,255,0.05); padding: 2.5rem; border-radius: 15px; backdrop-filter: blur(10px); }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 8px; color: #ddd; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 15px; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; background: rgba(255,255,255,0.05); color: #fff; font-size: 1rem; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--secondary); background: rgba(255,255,255,0.1); }
+        .form-group input::placeholder, .form-group textarea::placeholder { color: #888; }
+        .form-group select option { background: var(--dark); color: #fff; }
+        .form-group textarea { min-height: 120px; resize: vertical; }
+
+        footer { background: #0f0f1a; color: #fff; padding: 60px 2rem 20px; }
+        .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+        .footer-brand .logo { margin-bottom: 1rem; }
+        .footer-brand p { color: #888; line-height: 1.8; margin-bottom: 1.5rem; }
+        .footer-location { display: flex; align-items: flex-start; gap: 10px; color: #888; margin-bottom: 1.5rem; font-size: 0.95rem; }
+        .footer-location i { color: var(--secondary); margin-top: 3px; }
+        .social-links { display: flex; gap: 1rem; }
+        .social-links a { width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; text-decoration: none; transition: all 0.3s; }
+        .social-links a:hover { background: var(--secondary); color: var(--dark); transform: translateY(-3px); }
+        .footer-column h4 { color: var(--secondary); margin-bottom: 1.5rem; font-size: 1.1rem; }
+        .footer-column ul { list-style: none; }
+        .footer-column ul li { margin-bottom: 10px; }
+        .footer-column ul li a { color: #888; text-decoration: none; transition: color 0.3s; }
+        .footer-column ul li a:hover { color: var(--secondary); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; text-align: center; color: #888; font-size: 0.9rem; }
+
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background: #25d366; color: #fff; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: 0 5px 20px rgba(37,211,102,0.4); cursor: pointer; z-index: 999; transition: all 0.3s; text-decoration: none; }
+        .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.6); }
+
+        .fade-in { opacity: 0; transform: translateY(30px); transition: all 0.8s; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-menu { display: block; }
+            .hero h1 { font-size: 2.2rem; }
+            .about-content, .scheme-content, .contact-grid, .location-content { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; text-align: center; }
+            .social-links { justify-content: center; }
+            .experience-badge { right: 10px; bottom: -10px; }
+            .location-map { min-height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="navbar">
+        <div class="container">
+            <a href="#" class="logo"><i class="fas fa-bolt"></i> Omon <span>Enterprises</span></a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#solar">PM Surya Ghar</a></li>
+                <li><a href="#location">Location</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="location-tag"><i class="fas fa-map-marker-alt"></i> Budhi Vihar, Near BJP Office, Moradabad, UP</div>
+        <div class="hero-badge"><i class="fas fa-award"></i> Trusted Since 2004 (22+ Years)</div>
+        <h1>Powering Homes & Businesses <br>with <span>Reliable Energy Solutions</span></h1>
+        <p>Your trusted partner for Batteries, Inverters, and Government-approved Solar Installations under PM Surya Ghar Yojana in Moradabad</p>
+        <div class="hero-buttons">
+            <a href="#contact" class="btn btn-primary"><i class="fas fa-phone"></i> Get Free Quote</a>
+            <a href="#solar" class="btn btn-outline"><i class="fas fa-sun"></i> Solar Scheme Info</a>
+        </div>
+    </section>
+
+    <div class="stats-bar">
+        <div class="stats-grid">
+            <div class="stat-item"><i class="fas fa-calendar-alt"></i><div class="stat-number">22+</div><div class="stat-label">Years Experience</div></div>
+            <div class="stat-item"><i class="fas fa-users"></i><div class="stat-number">5000+</div><div class="stat-label">Happy Customers</div></div>
+            <div class="stat-item"><i class="fas fa-solar-panel"></i><div class="stat-number">1000+</div><div class="stat-label">Solar Installations</div></div>
+            <div class="stat-item"><i class="fas fa-map-marker-alt"></i><div class="stat-number">Moradabad</div><div class="stat-label">& Nearby Areas</div></div>
+        </div>
+    </div>
+
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header fade-in"><h2>Our Services</h2><div class="line"></div><p>Complete power solutions for your home and business needs</p></div>
+            <div class="services-grid">
+                <div class="service-card fade-in"><div class="service-icon"><i class="fas fa-car-battery"></i></div><h3>Battery Sales & Service</h3><p>High-quality batteries from top brands with warranty. Installation, maintenance, and replacement services.</p><span class="service-tag">Inverter | Solar | Automotive</span></div>
+                <div class="service-card fade-in"><div class="service-icon"><i class="fas fa-plug"></i></div><h3>Inverter Solutions</h3><p>Wide range of inverters from leading manufacturers. Home UPS to industrial power backup systems.</p><span class="service-tag">Home UPS | Commercial | Industrial</span></div>
+                <div class="service-card fade-in"><div class="service-icon"><i class="fas fa-sun"></i></div><h3>Solar Installation</h3><p>Complete solar power solutions including panel installation, inverters, batteries, and net metering.</p><span class="service-tag">On-Grid | Off-Grid | Hybrid</span></div>
+                <div class="service-card fade-in"><div class="service-icon"><i class="fas fa-tools"></i></div><h3>Repair & Maintenance</h3><p>Expert repair services for all battery and inverter brands. AMC available at affordable rates.</p><span class="service-tag">24/7 Support | AMC Available</span></div>
+                <div class="service-card fade-in"><div class="service-icon"><i class="fas fa-file-contract"></i></div><h3>Govt. Scheme Assistance</h3><p>We help you avail subsidies under PM Surya Ghar Muft Bijli Yojana and other government schemes.</p><span class="service-tag">Subsidy Help | Documentation</span></div>
+                <div class="service-card fade-in"><div class="service-icon"><i class="fas fa-truck"></i></div><h3>Free Delivery</h3><p>Free home delivery and installation within Moradabad. Same-day delivery for emergencies.</p><span class="service-tag">Free Delivery | Same Day</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image fade-in">
+                    <div class="about-image-main"><i class="fas fa-bolt"></i><h3>Omon Enterprises</h3><p>Powering Moradabad Since 2004</p></div>
+                    <div class="experience-badge"><div class="years">22+</div><div class="text">Years of<br>Excellence</div></div>
+                </div>
+                <div class="about-text fade-in">
+                    <h2>About <span>Omon Enterprises</span></h2>
+                    <p>Established in 2004, Omon Enterprises has been a trusted name in the power solutions industry for over two decades. Located at Budhi Vihar, Near BJP Office, Moradabad, we specialize in batteries, inverters, and solar power solutions.</p>
+                    <p>As an authorized dealer and installation partner for PM Surya Ghar Muft Bijli Yojana, we help households in Moradabad transition to clean, affordable solar energy while maximizing government subsidies.</p>
+                    <div class="about-features">
+                        <div class="about-feature"><i class="fas fa-check-circle"></i><span>Authorized Dealer</span></div>
+                        <div class="about-feature"><i class="fas fa-check-circle"></i><span>Govt. Approved</span></div>
+                        <div class="about-feature"><i class="fas fa-check-circle"></i><span>Expert Technicians</span></div>
+                        <div class="about-feature"><i class="fas fa-check-circle"></i><span>Warranty Support</span></div>
+                        <div class="about-feature"><i class="fas fa-check-circle"></i><span>Best Prices</span></div>
+                        <div class="about-feature"><i class="fas fa-check-circle"></i><span>24/7 Service</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="scheme-highlight" id="solar">
+        <div class="scheme-content">
+            <div class="scheme-text fade-in">
+                <h2><i class="fas fa-sun"></i> PM Surya Ghar <span>Muft Bijli Yojana</span></h2>
+                <p>Get up to <strong>₹78,000 subsidy</strong> on solar panel installation. Omon Enterprises is a government-authorized installation partner in Moradabad.</p>
+                <ul class="scheme-benefits">
+                    <li><i class="fas fa-check"></i> Up to 300 units FREE electricity per month</li>
+                    <li><i class="fas fa-check"></i> Central subsidy up to ₹78,000</li>
+                    <li><i class="fas fa-check"></i> Easy EMI options available</li>
+                    <li><i class="fas fa-check"></i> Net metering benefits</li>
+                    <li><i class="fas fa-check"></i> Complete documentation support</li>
+                    <li><i class="fas fa-check"></i> 25 years panel warranty</li>
+                </ul>
+                <br>
+                <a href="#contact" class="btn btn-primary"><i class="fas fa-file-alt"></i> Apply for Solar Subsidy</a>
+            </div>
+            <div class="scheme-image fade-in"><i class="fas fa-solar-panel"></i></div>
+        </div>
+    </section>
+
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-header fade-in"><h2>Our Products</h2><div class="line"></div><p>Premium quality products from trusted brands</p></div>
+            <div class="products-grid">
+                <div class="product-card fade-in"><div class="product-img"><i class="fas fa-car-battery"></i></div><div class="product-info"><h3>Inverter Batteries</h3><p>Tubular, flat plate, and SMF batteries from Exide, Luminous, Amaron.</p><span class="product-tag">100Ah - 220Ah</span></div></div>
+                <div class="product-card fade-in"><div class="product-img"><i class="fas fa-plug"></i></div><div class="product-info"><h3>Home Inverters</h3><p>Sine wave inverters and UPS systems for uninterrupted power.</p><span class="product-tag">600VA - 10KVA</span></div></div>
+                <div class="product-card fade-in"><div class="product-img"><i class="fas fa-solar-panel"></i></div><div class="product-info"><h3>Solar Panels</h3><p>Mono and polycrystalline panels with high efficiency.</p><span class="product-tag">100W - 550W</span></div></div>
+                <div class="product-card fade-in"><div class="product-img"><i class="fas fa-charging-station"></i></div><div class="product-info"><h3>Solar Inverters</h3><p>Grid-tie, off-grid, and hybrid inverters.</p><span class="product-tag">1KW - 10KW</span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="location-section" id="location">
+        <div class="location-content">
+            <div class="location-map fade-in"><i class="fas fa-map-marked-alt"></i><h3>Visit Our Store</h3><p>We are located in the heart of Moradabad</p></div>
+            <div class="location-details fade-in">
+                <h2>Our <span>Location</span></h2>
+                <p>Visit our store at Budhi Vihar for the best deals on batteries, inverters, and solar solutions.</p>
+                <div class="location-info-item"><i class="fas fa-store"></i><div><h4>Shop Name</h4><p>Omon Enterprises</p></div></div>
+                <div class="location-info-item"><i class="fas fa-map-marker-alt"></i><div><h4>Address</h4><p>Budhi Vihar, Near BJP Office, Moradabad, Uttar Pradesh - 244001</p></div></div>
+                <div class="location-info-item"><i class="fas fa-landmark"></i><div><h4>Landmark</h4><p>Near BJP Office, Budhi Vihar</p></div></div>
+                <div class="location-info-item"><i class="fas fa-city"></i><div><h4>City & State</h4><p>Moradabad, Uttar Pradesh</p></div></div>
+                <div class="location-info-item"><i class="fas fa-mail-bulk"></i><div><h4>PIN Code</h4><p>244001</p></div></div>
+                <a href="https://www.google.com/maps/search/?api=1&query=Budhi+Vihar+Near+BJP+Office+Moradabad+Uttar+Pradesh+244001" target="_blank" class="directions-btn"><i class="fas fa-directions"></i> Get Directions on Google Maps</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header fade-in"><h2>Customer Reviews</h2><div class="line"></div><p>What our customers say about us</p></div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <p class="testimonial-text">Omon Enterprises ne hamare ghar solar panel lagaya PM Surya Ghar scheme ke under. Subsidy bhi poori mil gayi. Moradabad mein sabse behtareen service!</p>
+                    <div class="testimonial-author"><div class="author-avatar">RK</div><div class="author-info"><h4>Rajesh Kumar</h4><p>Homeowner, Moradabad</p><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <p class="testimonial-text">Main 5 saal se Omon Enterprises se battery aur inverter le raha hoon. Budhi Vihar mein shop hai, easily accessible. Price best hai!</p>
+                    <div class="testimonial-author"><div class="author-avatar">AS</div><div class="author-info"><h4>Amit Sharma</h4><p>Shop Owner, Moradabad</p><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div></div></div>
+                </div>
+                <div class="testimonial-card fade-in">
+                    <p class="testimonial-text">Solar installation ke liye government scheme ka poora documentation Omon Enterprises ne handle kiya. Zero tension, full subsidy mil gayi!</p>
+                    <div class="testimonial-author"><div class="author-avatar">SV</div><div class="author-info"><h4>Suresh Verma</h4><p>Resident, Budhi Vihar, Moradabad</p><div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header fade-in"><h2>Contact Us</h2><div class="line"></div><p>Get in touch for free consultation and best quotes</p></div>
+            <div class="contact-grid">
+                <div class="contact-info fade-in">
+                    <h3><i class="fas fa-headset"></i> Let's Talk</h3>
+                    <div class="contact-item"><i class="fas fa-map-marker-alt"></i><div><h4>Address</h4><p>Budhi Vihar, Near BJP Office,<br>Moradabad, Uttar Pradesh - 244001</p></div></div>
+                    <div class="contact-item"><i class="fas fa-phone-alt"></i><div><h4>Phone</h4><p>[Aapka Phone Number]</p></div></div>
+                    <div class="contact-item"><i class="fas fa-envelope"></i><div><h4>Email</h4><p>[Aapka Email]</p></div></div>
+                    <div class="contact-item"><i class="fas fa-clock"></i><div><h4>Working Hours</h4><p>Mon - Sat: 9:00 AM - 8:00 PM<br>Sunday: 10:00 AM - 4:00 PM</p></div></div>
+                    <div class="contact-item"><i class="fab fa-whatsapp"></i><div><h4>WhatsApp</h4><p>[Aapka WhatsApp Number]</p></div></div>
+                </div>
+                <div class="contact-form fade-in">
+                    <form>
+                        <div class="form-group"><label><i class="fas fa-user"></i> Full Name</label><input type="text" placeholder="Aapka naam"></div>
+                        <div class="form-group"><label><i class="fas fa-phone"></i> Phone Number</label><input type="tel" placeholder="Mobile number"></div>
+                        <div class="form-group"><label><i class="fas fa-envelope"></i> Email (Optional)</label><input type="email" placeholder="Email address"></div>
+                        <div class="form-group"><label><i class="fas fa-list"></i> Service Required</label><select><option>Select Service</option><option>Battery Purchase</option><option>Inverter Purchase</option><option>Solar Installation</option><option>PM Surya Ghar Scheme</option><option>Repair Service</option><option>Other</option></select></div>
+                        <div class="form-group"><label><i class="fas fa-comment"></i> Message</label><textarea placeholder="Aapka message..."></textarea></div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;"><i class="fas fa-paper-plane"></i> Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo"><i class="fas fa-bolt"></i> Omon <span>Enterprises</span></a>
+                <p>Your trusted partner for batteries, inverters, and solar solutions since 2004. Powering homes and businesses in Moradabad.</p>
+                <div class="footer-location"><i class="fas fa-map-marker-alt"></i><div>Budhi Vihar, Near BJP Office,<br>Moradabad, Uttar Pradesh - 244001</div></div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-column"><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#services">Services</a></li><li><a href="#about">About Us</a></li><li><a href="#solar">PM Surya Ghar</a></li><li><a href="#location">Location</a></li><li><a href="#contact">Contact</a></li></ul></div>
+            <div class="footer-column"><h4>Services</h4><ul><li><a href="#">Battery Sales</a></li><li><a href="#">Inverter Solutions</a></li><li><a href="#">Solar Installation</a></li><li><a href="#">Repair & Service</a></li><li><a href="#">AMC Plans</a></li></ul></div>
+            <div class="footer-column"><h4>Govt. Schemes</h4><ul><li><a href="#">PM Surya Ghar</a></li><li><a href="#">Solar Subsidy</a></li><li><a href="#">Net Metering</a></li><li><a href="#">Documentation</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>© 2026 Omon Enterprises. All Rights Reserved. | Budhi Vihar, Moradabad, UP - 244001</p></div>
+    </footer>
+
+    <a href="https://wa.me/91[YOUR_NUMBER]" class="whatsapp-float" target="_blank" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) navbar.classList.add('scrolled');
+            else navbar.classList.remove('scrolled');
+        });
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        document.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); alert('Thank you! Hamara team aapko jaldi contact karega.'); });
+    </script>
+</body>
+</html>
